@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الإدارة - مواعيدي</title>
+    <link rel="stylesheet" href="./style.css?v=7" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="admin-locked">
+
+    <section class="admin-lock-screen" id="admin-lock-screen" aria-label="تسجيل دخول الأدمن">
+      <div class="admin-lock-card">
+        <div class="admin-lock-heart">♥</div>
+        <h1>لوحة الإدارة</h1>
+        <p>أدخلي الرمز للمتابعة</p>
+        <form id="admin-lock-form" class="admin-lock-form">
+          <input type="password" id="admin-lock-code" inputmode="numeric" autocomplete="off" aria-label="رمز الدخول" />
+          <button type="submit">دخول</button>
+        </form>
+        <div class="admin-lock-error" id="admin-lock-error" role="alert"></div>
+      </div>
+    </section>
+
+    <div class="admin-container">
+      <header class="admin-header">
+        <button id="sidebar-toggle" class="sidebar-toggle">☰</button>
+        <h1>لوحة الإدارة</h1>
+      </header>
+      
+      <div class="admin-content">
+        <aside class="sidebar hidden">
+          <ul>
+            <li data-target="banners">البنرات والعروض</li>
+            <li class="active" data-target="bookings">المواعيد</li>
+            <li data-target="services">الخدمات</li>
+            <li data-target="specialists">المختصون</li>
+            <li data-target="products">المنتجات</li>
+            <li data-target="dates">أيام العمل</li>
+            <li data-target="settings">الإعدادات</li>
+          </ul>
+        </aside>
+
+        <main class="main-panel">
+          <section id="banners" class="panel-section">
+            <div class="section-header">
+              <h2>البنرات والعروض</h2>
+              <button class="btn btn-primary" onclick="openModal('banner-modal')">إضافة بنر جديد +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>العنوان</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="banners-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="bookings" class="panel-section active">
+            <div class="section-header">
+              <h2>المواعيد</h2>
+            </div>
+            <div class="bookings-tabs">
+              <button class="tab-btn active" data-tab="pending">الطلبات الجديدة</button>
+              <button class="tab-btn" data-tab="confirmed">الطلبات المؤكدة</button>
+            </div>
+            <div id="bookings-container" class="bookings-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+
+          <section id="services" class="panel-section">
+            <div class="section-header">
+              <h2>الخدمات</h2>
+              <button class="btn btn-primary" onclick="openNewServiceModal()">إضافة خدمة جديدة +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>اسم الخدمة</th>
+                    <th>السعر</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="services-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="specialists" class="panel-section">
+            <div class="section-header">
+              <h2>المتخصصات</h2>
+              <button class="btn btn-primary" onclick="openNewSpecialistModal()">إضافة متخصصة جديدة +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>الاسم</th>
+                    <th>الحالة</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="specialists-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="products" class="panel-section">
+            <div class="section-header">
+              <h2>المنتجات</h2>
+              <button class="btn btn-primary" onclick="openModal('product-modal')">إضافة منتج جديد +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>اسم المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="dates" class="panel-section">
+            <div class="section-header">
+              <h2>أيام وتواريخ الحجز</h2>
+              <button class="btn btn-primary" onclick="openModal('date-modal')">إضافة تاريخ جديد +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>اليوم</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="dates-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="times" class="panel-section">
+            <div class="section-header">
+              <h2>أوقات الحجز</h2>
+              <button class="btn btn-primary" onclick="openModal('time-modal')">إضافة وقت جديد +</button>
+            </div>
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الوقت</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="times-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+          
+          <section id="settings" class="panel-section">
+            <h2>الإعدادات العامة</h2>
+            <form class="admin-form" id="settings-form">
+              <div class="form-group">
+                <label>اسم الصالون</label>
+                <input type="text" id="settings-name" value="صالون 3D" required />
+              </div>
+              <div class="form-group">
+                <label>لوكو الموقع</label>
+                <div class="logo-upload-row">
+                  <img id="settings-logo-preview" class="settings-logo-preview" src="" alt="لوكو الموقع" />
+                  <div class="logo-upload-actions">
+                    <button type="button" class="btn btn-primary" id="settings-logo-button">رفع صورة اللوكو</button>
+                    <span id="settings-logo-status" class="settings-logo-status">اختر صورة من جهازك</span>
+                  </div>
+                </div>
+                <input type="file" id="settings-logo" accept="image/*" hidden />
+              </div>
+              <div class="form-group">
+                <label>رقم الواتساب للتواصل (مع رمز الدولة)</label>
+                <input type="text" id="settings-whatsapp" value="9647762209987" required />
+              </div>
+              <div class="form-group">
+                <label>رابط انستغرام</label>
+                <input type="url" id="settings-instagram" placeholder="https://instagram.com/..." />
+              </div>
+              <div class="form-group">
+                <label>أوقات العمل</label>
+                <input type="text" id="settings-hours" value="من 10 صباحاً إلى 10 مساءً" />
+              </div>
+              <button type="button" class="btn btn-primary" onclick="saveSettings()">حفظ التغييرات</button>
+            </form>
+
+            <div class="developer-card-wrap">
+              <button
+                type="button"
+                class="developer-card"
+                onclick="openModal('developer-modal')"
+                aria-label="عرض معلومات المطور باسم علي"
+              >
+                <span class="developer-card-glow" aria-hidden="true"></span>
+                <span class="developer-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="img">
+                    <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.9.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.3 13.8 1.6 12.3c-1-.3-1-1 .2-1.5L20.1 3.7c.9-.3 1.9.2 1.7-.5Z" />
+                  </svg>
+                </span>
+                <span class="developer-card-copy">
+                  <span class="developer-card-kicker">مطور النظام</span>
+                  <strong>باسم علي</strong>
+                  <span class="developer-card-user">@am_an12</span>
+                </span>
+                <span class="developer-card-action">عرض المعلومات</span>
+              </button>
+            </div>
+
+            <div class="developer-card-wrap manager-card-wrap">
+              <button
+                type="button"
+                class="developer-card manager-card"
+                onclick="openModal('manager-modal')"
+                aria-label="عرض معلومات مديرة النظام الأستاذة نور"
+              >
+                <span class="developer-card-glow" aria-hidden="true"></span>
+                <span class="developer-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" role="img">
+                    <path d="M12 2a9.84 9.84 0 0 0-8.5 14.8L2 22l5.33-1.4A9.92 9.92 0 1 0 12 2Zm5.72 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.12-1.84-.1-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.17 1.03-2.47c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.13.08.73-.17 1.41Z" />
+                  </svg>
+                </span>
+                <span class="developer-card-copy">
+                  <span class="developer-card-kicker">مديرة النظام</span>
+                  <strong>الأستاذة نور</strong>
+                </span>
+                <span class="developer-card-action">طلب نسخة أو استفسار</span>
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="developer-modal" class="modal developer-modal" role="dialog" aria-modal="true" aria-labelledby="developer-modal-title">
+      <div class="modal-content developer-modal-content">
+        <span class="close developer-modal-close" onclick="closeModal('developer-modal')" aria-label="إغلاق">&times;</span>
+        <div class="developer-profile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.9.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.3 13.8 1.6 12.3c-1-.3-1-1 .2-1.5L20.1 3.7c.9-.3 1.9.2 1.7-.5Z" />
+          </svg>
+        </div>
+        <span class="developer-profile-label">مطور النظام</span>
+        <h2 id="developer-modal-title">باسم علي</h2>
+        <p class="developer-profile-user">@am_an12</p>
+        <p class="developer-profile-bio">
+          مطور برامج وأنظمة متخصص في تصميم وبناء الحلول الرقمية الحديثة، وتطوير المواقع ولوحات الإدارة والأنظمة المتكاملة، مع الاهتمام بالأداء وسهولة الاستخدام وتحويل الأفكار إلى منتجات عملية وموثوقة.
+        </p>
+        <div class="developer-skills" aria-label="مجالات العمل">
+          <span>تطوير البرامج</span>
+          <span>بناء الأنظمة</span>
+          <span>واجهات المستخدم</span>
+          <span>الحلول الرقمية</span>
+        </div>
+        <a
+          class="developer-contact-button"
+          href="https://t.me/am_an12"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.9.9l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.4-.1-.6-.6-.2L6.3 13.8 1.6 12.3c-1-.3-1-1 .2-1.5L20.1 3.7c.9-.3 1.9.2 1.7-.5Z" />
+          </svg>
+          مراسلة عبر تيليغرام
+        </a>
+      </div>
+    </div>
+
+    <div id="manager-modal" class="modal developer-modal" role="dialog" aria-modal="true" aria-labelledby="manager-modal-title">
+      <div class="modal-content developer-modal-content manager-modal-content">
+        <span class="close developer-modal-close" onclick="closeModal('manager-modal')" aria-label="إغلاق">&times;</span>
+        <div class="developer-profile-icon manager-profile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M12 2a9.84 9.84 0 0 0-8.5 14.8L2 22l5.33-1.4A9.92 9.92 0 1 0 12 2Zm5.72 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.12-1.84-.1-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.17 1.03-2.47c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.13.08.73-.17 1.41Z" />
+          </svg>
+        </div>
+        <span class="developer-profile-label manager-profile-label">مديرة النظام</span>
+        <h2 id="manager-modal-title">الأستاذة نور</h2>
+        <p class="developer-profile-bio">
+          الأستاذة نور مسؤولة عن أنظمة الصالونات ومتابعة التطور الفكري والتنظيمي، وتساعد أصحاب الصالونات في اختيار الحلول المناسبة وتطوير أسلوب إدارة العمل بطريقة حديثة وعملية.
+        </p>
+        <div class="developer-skills" aria-label="مجالات المتابعة">
+          <span>أنظمة الصالونات</span>
+          <span>التطوير الفكري</span>
+          <span>تنظيم العمل</span>
+          <span>الدعم والاستفسارات</span>
+        </div>
+        <a
+          class="developer-contact-button manager-contact-button"
+          href="https://wa.me/9647762209987"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a9.84 9.84 0 0 0-8.5 14.8L2 22l5.33-1.4A9.92 9.92 0 1 0 12 2Zm5.72 14.14c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.12-1.84-.1-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05s.76-2.17 1.03-2.47c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.13.65-.08.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.34.08.13.08.73-.17 1.41Z" />
+          </svg>
+          التواصل لطلب نسخة أو الاستفسار
+        </a>
+      </div>
+    </div>
+
+    <div id="date-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('date-modal')">&times;</span>
+        <h2>إضافة تاريخ جديد</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>اسم اليوم (مثال: الأحد)</label>
+            <input type="text" id="date-name" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveDate()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="time-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('time-modal')">&times;</span>
+        <h2>إضافة وقت جديد</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>الوقت (مثال: 10:00 صباحاً)</label>
+            <input type="text" id="time-value" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveTime()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="banner-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('banner-modal')">&times;</span>
+        <h2>إضافة بنر جديد</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>عنوان البنر</label>
+            <input type="text" id="banner-title" placeholder="مثال: عروض العيد" />
+          </div>
+          <div class="form-group">
+            <label>صورة البنر</label>
+            <input type="file" id="banner-image" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>الحالة</label>
+            <select id="banner-status">
+              <option value="نشط">نشط</option>
+              <option value="غير نشط">غير نشط</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveBanner()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('product-modal')">&times;</span>
+        <h2>إضافة منتج جديد</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>اسم المنتج</label>
+            <input type="text" id="product-name" />
+          </div>
+          <div class="form-group">
+            <label>السعر (د.ع)</label>
+            <input type="number" id="product-price" />
+          </div>
+          <div class="form-group">
+            <label>الكمية</label>
+            <input type="number" id="product-qty" value="1" />
+          </div>
+          <div class="form-group">
+            <label>الوصف</label>
+            <textarea rows="3" id="product-desc"></textarea>
+          </div>
+          <div class="form-group">
+            <label>صورة المنتج</label>
+            <input type="file" id="product-image" accept="image/*" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveProduct()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="service-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('service-modal')">&times;</span>
+        <h2 id="service-modal-title">إضافة خدمة جديدة</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>اسم الخدمة</label>
+            <input type="text" id="service-name" />
+          </div>
+          <div class="form-group">
+            <label>السعر (د.ع)</label>
+            <input type="number" id="service-price" />
+          </div>
+          <div class="form-group">
+            <label>صورة الخدمة</label>
+            <input type="file" id="service-image" accept="image/*" />
+          </div>
+          <button type="button" class="btn btn-primary" id="service-save-button" onclick="saveService()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="specialist-modal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('specialist-modal')">&times;</span>
+        <h2 id="specialist-modal-title">إضافة متخصصة جديدة</h2>
+        <form class="admin-form">
+          <div class="form-group">
+            <label>اسم المتخصصة</label>
+            <input type="text" id="specialist-name" />
+          </div>
+          <div class="form-group">
+            <label>صورة المتخصصة</label>
+            <input type="file" id="specialist-image" accept="image/*" />
+          </div>
+          <div class="form-group" id="specialist-time-entry-group">
+            <label>وقت للموظفة</label>
+            <input type="text" id="specialist-time" placeholder="مثال: 10:00 صباحا" />
+          </div>
+          <div class="form-group" id="specialist-times-edit-group" hidden>
+            <label>أوقات المختص</label>
+            <div id="specialist-times-edit-list" class="specialist-edit-times-list"></div>
+            <button type="button" class="btn btn-sm btn-primary specialist-add-time-field" onclick="addSpecialistEditTimeField()">إضافة حقل وقت +</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="specialist-save-button" onclick="saveSpecialist()">حفظ</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./script.js?v=5"></script>
+  </body>
+</html>
